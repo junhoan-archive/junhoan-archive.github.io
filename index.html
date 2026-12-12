@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>안준호 기록물철</title>
+<meta name="claude:search" content="고운바탕 명조 제목에 참조코드는 타자기체로 쓴, 표지 사진이 슬라이드로 교차되는, 한글·영문 이름을 함께 표기하고 버튼 하나로 한국어와 영어를 오가는 한 연구자의 개인 소개 페이지를 기록관의 기록물 목록(finding aid)처럼 정리한 포멀한 아카데믹 웹사이트. 아이보리 바탕에 세리프 제목, 사진을 가득 채운 첫 화면, 이용 안내와 참조코드가 달린 시리즈별 목록, 계층 트리 내비게이션으로 학력·연구·경력과 표창을 열람한다. 연구자 프로필, 아카이브 카탈로그, 개인 홈페이지.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* VOICE formal academic profile, calm and courteous, with archival precision
+   IDEA a finding aid bound as a scholar's record: reading-room guide first, then fonds → series → items with reference codes
+   PICTURE full-bleed portrait cover with the name set over it; below, an archival box mark and the fonds tree
+   COLOUR ivory paper, deep brown ink accent, golden-brown labels, warm hairlines
+   TYPE Gowun Batang + EB Garamond for names and headings, IBM Plex Mono for reference codes (typewritten labels), Pretendard for reading text
+   LAYOUT laptop: cover band, centred guide, identity sheet (fields | tree), then sticky tree rail + series rows. phone: stacked */
+:root{color-scheme:dark;
+--bg:light-dark(#faf8f3,#14110e);
+--paper:light-dark(#ffffff,#1b1713);
+--ink:light-dark(#1f1a16,#efe8de);
+--soft:light-dark(#6f665c,#a69b8d);
+--hair:light-dark(#e6dfd3,#2e2822);
+--brown:light-dark(#5e3219,#d9a57c);
+--gold:light-dark(#9a6a2f,#c99a5e);
+--bg2:light-dark(#f1e9dc,#0f0d0b);
+--glow:light-dark(rgba(201,154,94,.22),rgba(201,154,94,.10))}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:radial-gradient(1100px 700px at 100% 0,var(--glow),transparent 70%),radial-gradient(900px 700px at 0 45%,var(--glow),transparent 70%),linear-gradient(180deg,var(--bg) 0,var(--bg2) 100%);color:var(--ink);font:16px/1.8 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{margin:0;font-family:"Gowun Batang","EB Garamond",serif;font-weight:700;letter-spacing:-.02em;line-height:1.25;text-wrap:balance}
+.en{font-family:"EB Garamond",serif;font-style:italic;font-weight:500;letter-spacing:0}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(4vw,16px)}
+.code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500;font-size:.88em;color:var(--brown);white-space:nowrap;letter-spacing:0}
+.mute{color:var(--soft)}
+.lbl{font-size:14px;color:var(--gold);margin:0 0 10px;font-weight:600}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--hair)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Gowun Batang",serif;font-weight:600;font-size:18px;white-space:nowrap}
+.mark svg{width:26px;height:22px;flex:none}
+.bar nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.bar nav a{flex:none;text-decoration:none;font-size:15px;padding:10px 12px;min-height:44px;display:flex;align-items:center;gap:6px;border-radius:3px}
+.bar nav a:hover,.bar nav a:focus-visible{color:var(--brown);background:var(--paper);outline:none}
+@media(max-width:720px){.bar .wrap{flex-direction:column;align-items:stretch;gap:0;padding-top:10px}.bar nav{margin-inline:-8px}.bar{position:static}}
+
+/* cover: crossfading slides */
+.cover{position:relative;height:clamp(460px,74vh,760px);background:#2b1d14;overflow:hidden;color:#fff;isolation:isolate}
+.slides{position:absolute;inset:0;margin:0;padding:0;list-style:none}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease;overflow:hidden}
+.slide.on{opacity:1}
+.slide .pic{position:absolute;inset:0;background:var(--scene)}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.slide .ph{position:absolute;right:max(4vw,16px);top:22px;font-size:13px;opacity:.6}
+@media(prefers-reduced-motion:no-preference){.slide.on .pic{animation:drift 9s ease-out both}}
+@keyframes drift{from{transform:scale(1.08) translateX(-1%)}to{transform:scale(1) translateX(0)}}
+.cover::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(18,12,8,.82) 0,rgba(18,12,8,.25) 45%,rgba(18,12,8,0) 70%),linear-gradient(to right,rgba(18,12,8,.45),rgba(18,12,8,0) 55%)}
+.cover .wrap{position:relative;z-index:2;height:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:20px;padding-bottom:clamp(28px,5vw,56px)}
+.cover .ref{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:14px;letter-spacing:.02em;opacity:.85;margin:0 0 6px}
+.cover h1{font-size:clamp(54px,9vw,104px);font-weight:500;letter-spacing:-.03em;line-height:1.05;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.cover h1 .enname{display:block;font-family:"EB Garamond","Gowun Batang",serif;font-weight:500;font-size:.5em;letter-spacing:.01em;opacity:.9;margin-top:4px}
+.mark .enname{font-family:"EB Garamond","Gowun Batang",serif;font-weight:500;font-size:19px;color:var(--soft);margin-left:2px}
+.cover p.sub{margin:12px 0 0;font-size:clamp(16px,1.8vw,19px);opacity:.92}
+.ctrl{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.ctrl .btns{display:flex;gap:8px}
+.ctrl button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.08);color:#fff;font-size:18px;cursor:pointer;backdrop-filter:blur(4px)}
+.ctrl button:hover,.ctrl button:focus-visible{background:rgba(255,255,255,.22);outline:none}
+.bars{display:flex;gap:6px}
+.bars button{width:auto;height:auto;border:0;background:none;padding:10px 0;border-radius:0}
+.bars button span{display:block;width:34px;height:2px;background:rgba(255,255,255,.35);position:relative;overflow:hidden}
+.bars button span::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}
+.bars button.on span::after{transform:scaleX(1)}
+@media(prefers-reduced-motion:no-preference){.cover.play .bars button.on span::after{animation:fill var(--dur) linear both}}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.cap{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px;opacity:.8;white-space:nowrap}
+@media(max-width:640px){.cover .wrap{grid-template-columns:minmax(0,1fr)}.ctrl{flex-direction:row;align-items:center;justify-content:space-between}.cap{display:none}}
+/* framed cover: the photo hangs in the upper right like a mounted print, clear of the name */
+.cover.framed{background:radial-gradient(700px 480px at 78% 30%,rgba(201,154,94,.16),transparent 70%),linear-gradient(180deg,#1c1612,#110d0a)}
+.cover.framed::after{display:none}
+.cover.framed .slides{inset:auto;right:max(4vw,16px);top:clamp(28px,5vh,56px);width:min(44%,600px);height:64%;overflow:hidden;box-shadow:0 34px 60px -30px rgba(0,0,0,.85);outline:1px solid rgba(224,181,138,.28);outline-offset:10px}
+.cover.framed .slide::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(18,12,8,.25),transparent 40%)}
+.cover.framed h1{white-space:nowrap;font-size:clamp(54px,7.2vw,100px)}
+.cover.framed p.sub{max-width:min(30em,46vw)}
+@media(max-width:760px){
+  /* phone: the print still hangs top right; the name sits below it */
+  .cover.framed{height:auto;min-height:0;--fw:min(64vw,420px)}
+  .cover.framed .slides{right:max(4vw,16px);top:28px;width:var(--fw);height:calc(var(--fw) * 1.2);outline-offset:7px}
+  .cover.framed .wrap{height:auto;padding-top:calc(28px + var(--fw) * 1.2 + 36px)}
+  .cover.framed .wrap>div:first-child{max-width:none}
+  .cover.framed p.sub{max-width:none}
+}
+
+/* reading-room guide */
+.guide{padding-block:clamp(56px,8vw,112px);text-align:center;border-bottom:1px solid var(--hair);background:radial-gradient(ellipse 70% 60% at 50% 0,var(--glow),transparent 75%)}
+.guide .box{width:52px;height:44px;margin:0 auto 18px;display:block}
+.guide h2{font-size:clamp(28px,3.6vw,40px);color:var(--brown);font-weight:500}
+.guide .en{display:block;font-size:20px;color:var(--gold);margin-top:2px}
+.guide .welcome{max-width:36em;margin:22px auto 0;font-size:17px}
+.motto{font-family:"Gowun Batang",serif;font-size:clamp(20px,2.4vw,26px);font-weight:500;color:var(--ink);margin:28px 0 0}
+.howto{list-style:none;margin:36px auto 0;padding:6px 22px;max-width:720px;text-align:left;background:var(--paper);border:1px solid var(--hair);box-shadow:0 1px 0 var(--hair),0 18px 40px -28px rgba(60,35,15,.35)}
+.howto li:last-child a{border-bottom:0}
+.howto a{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:4px 18px;align-items:baseline;padding:14px 4px;min-height:44px;text-decoration:none;border-bottom:1px solid var(--hair)}
+.howto a:hover,.howto a:focus-visible{background:var(--paper);outline:none}
+.howto b{font-weight:600}
+.howto span.d{color:var(--soft);font-size:15px}
+.howto i{font-style:normal;color:var(--brown)}
+@media(max-width:560px){.howto a{grid-template-columns:52px minmax(0,1fr)}.howto i{display:none}}
+.stamp{display:inline-grid;place-items:center;width:84px;height:84px;border:1.5px solid var(--brown);border-radius:50%;color:var(--brown);font-size:11px;font-weight:600;line-height:1.2;text-align:center;transform:rotate(-10deg);margin-top:28px;font-family:"Gowun Batang",serif}
+.stamp strong{font-size:19px;letter-spacing:.1em;display:block}
+
+/* identity sheet */
+.ident{padding-block:clamp(44px,6vw,80px);border-bottom:1px solid var(--hair);background:linear-gradient(180deg,color-mix(in srgb,var(--paper) 70%,transparent),transparent)}
+.portrait .frame{box-shadow:0 22px 40px -26px rgba(60,35,15,.55)}
+.sheet{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,3.5vw,48px);align-items:start}
+.portrait{margin:0}
+.portrait .frame{position:relative;aspect-ratio:4/5;background:linear-gradient(160deg,#e9dfcf,#d8c8b0);overflow:hidden;display:grid;place-items:center}
+.portrait .frame span{font-family:"EB Garamond",serif;font-size:56px;color:rgba(94,50,25,.25)}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.portrait figcaption{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding-top:8px;margin-top:8px;border-top:1px solid var(--ink)}
+dl.isad{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);border-top:1px solid var(--ink)}
+dl.isad dt,dl.isad dd{margin:0;padding:11px 0;border-bottom:1px solid var(--hair);font-size:15px}
+dl.isad dt{color:var(--soft);padding-right:24px;white-space:nowrap}
+dl.isad dd{font-weight:500}
+@media(max-width:960px){.sheet{grid-template-columns:minmax(0,220px) minmax(0,1fr)}.sheet .treebox{grid-column:1/-1}}
+@media(max-width:560px){.sheet{grid-template-columns:minmax(0,1fr)}.portrait{width:60%}}
+
+/* tree */
+.tree{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.tree>li>a{display:flex;justify-content:space-between;gap:10px;padding:11px 0;text-decoration:none;font-family:"Gowun Batang",serif;font-weight:600;border-bottom:1px solid var(--hair)}
+.tree ul{list-style:none;margin:0;padding:0 0 0 22px;position:relative}
+.tree ul::before{content:"";position:absolute;left:6px;top:0;bottom:22px;border-left:1px solid var(--gold)}
+.tree ul li{position:relative}
+.tree ul li::before{content:"";position:absolute;left:-16px;top:22px;width:11px;border-top:1px solid var(--gold)}
+.tree ul a{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 0;min-height:44px;text-decoration:none;border-bottom:1px solid var(--hair);font-size:15px}
+.tree ul a .code{display:inline-block;min-width:1.9em}
+.tree ul a small{color:var(--soft);font-size:13px;white-space:nowrap}
+.tree a:hover,.tree a:focus-visible,.tree a.on{color:var(--brown);outline:none}
+.tree a.on{font-weight:600}
+
+/* body */
+.body{display:grid;grid-template-columns:210px minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.rail{position:sticky;top:84px;align-self:start;padding-top:44px}
+.rail .tree{border-top:0}
+.rail .tree>li>a{font-size:15px}
+@media(max-width:960px){.body{grid-template-columns:minmax(0,1fr)}.rail{display:none}}
+
+.sec{padding-block:clamp(40px,5vw,68px);border-bottom:1px solid var(--hair)}
+.sec:last-child{border-bottom:0}
+.shead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;align-items:end;margin-bottom:20px}
+.shead h2{font-size:clamp(28px,3.6vw,38px);color:var(--brown);font-weight:500}
+.shead h2 .en{font-size:.62em;color:var(--gold);margin-left:12px}
+.shead .code{font-size:15px}
+.shead p{grid-column:1/-1;margin:8px 0 0;color:var(--soft);max-width:60ch;font-size:16px}
+.fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--ink);margin-bottom:6px;background:var(--paper)}
+.fields div{padding:10px 14px;font-size:14px}
+.fields div+div{border-left:1px solid var(--hair)}
+.fields b{display:block;font-weight:500;color:var(--gold);font-size:13px}
+@media(max-width:600px){.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.fields div:nth-child(3){border-left:0}.fields div:nth-child(n+3){border-top:1px solid var(--hair)}}
+
+.rows{list-style:none;margin:0;padding:0}
+.lbl.sub{margin:30px 0 0;font-size:15px}
+.rows li:has(> div > h3:only-child){padding:16px 0}
+.rows li:has(> div > h3:only-child) h3{margin:0}
+.rows li{display:grid;grid-template-columns:90px minmax(0,1fr) 96px;gap:6px 26px;padding:22px 0;border-bottom:1px solid var(--hair)}
+.rows h3{font-size:19px;margin-bottom:6px}
+.rows p{margin:0;max-width:62ch}
+.rows .when{text-align:right;font-size:14px;color:var(--soft);white-space:nowrap}
+.rows .subj{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.rows .subj span{font-size:13px;padding:2px 10px;border:1px solid var(--hair);background:var(--paper);border-radius:2px}
+@media(max-width:700px){.rows li{grid-template-columns:minmax(0,1fr) auto}.rows li>div{grid-column:1/-1;grid-row:2}}
+
+.scope{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(24px,4vw,56px);margin-top:24px}
+.scope p{margin:0 0 16px;font-size:17px;max-width:60ch}
+.scope .lead{font-family:"Gowun Batang",serif;font-size:clamp(19px,2vw,22px);font-weight:500;line-height:1.65}
+.scope em{font-style:normal;color:var(--brown);font-weight:600}
+.keys{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.keys li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--hair);font-weight:500}
+.keys li span{color:var(--soft);font-size:13px;font-weight:400}
+@media(max-width:760px){.scope{grid-template-columns:minmax(0,1fr)}}
+
+
+footer{margin-top:clamp(40px,6vw,80px);padding-block:48px 56px;font-size:14px;text-align:center;background:linear-gradient(180deg,#3a2418,#1d130d);color:#efe4d4}
+footer .mute{color:#b9a58c}
+footer .code{color:#e0b58a}
+footer a{color:#efe4d4}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.mail a{color:var(--brown);text-underline-offset:3px}
+.copy{min-height:32px;padding:2px 12px;border:1px solid var(--hair);background:var(--paper);color:var(--ink);font:inherit;font-size:13px;border-radius:999px;cursor:pointer}
+.copy:hover,.copy:focus-visible{border-color:var(--brown);outline:none}
+footer .box{width:34px;height:30px;display:block;margin:0 auto 12px;--brown:#e0b58a;--bg:#2b1b12}
+footer p{margin:4px 0}
+
+/* language toggle */
+.tools{display:flex;align-items:center;gap:10px}
+.lang{flex:none;min-height:36px;padding:4px 14px;border:1px solid var(--hair);background:var(--paper);color:var(--ink);font:600 14px/1 "Pretendard Variable",Pretendard,sans-serif;border-radius:999px;cursor:pointer;white-space:nowrap}
+.lang:hover,.lang:focus-visible{border-color:var(--brown);color:var(--brown);outline:none}
+@media(max-width:960px){.bar nav a{padding:10px 8px;font-size:14px}}
+@media(max-width:720px){.tools{justify-content:space-between}.tools nav{flex:1}}
+:root[lang=en] body{word-break:normal}
+:root[lang=en] :is(h1,h2,h3,.motto,.scope .lead,.mark,.tree>li>a,.stamp){font-family:"EB Garamond","Gowun Batang",serif;letter-spacing:-.005em}
+:root[lang=en] .rows h3{font-size:21px;font-weight:600}
+:root[lang=en] .shead h2,:root[lang=en] .guide h2{font-weight:600}
+:root[lang=en] .scope .lead{font-size:clamp(21px,2.2vw,24px)}
+:root[lang=en] .motto{font-size:clamp(22px,2.6vw,28px);font-style:italic}
+:root[lang=en] .stamp{font-size:10px;letter-spacing:.04em;text-transform:uppercase}
+:root[lang=en] .stamp strong{font-size:12px;letter-spacing:.06em}
+:root[lang=en] .rows .when{white-space:normal}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="box" viewBox="0 0 52 44">
+    <path d="M4 12h44v30H4z" fill="var(--brown)"/>
+    <path d="M2 4h48v10H2z" fill="var(--brown)" opacity=".82"/>
+    <rect x="18" y="20" width="16" height="9" rx="1" fill="var(--bg)"/>
+    <path d="M22 24.5h8" stroke="var(--brown)" stroke-width="1.4"/>
+  </symbol>
+</svg>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="#top" data-en="<svg viewBox=&quot;0 0 52 44&quot;><use href=&quot;#box&quot;/></svg>Junho An"><svg viewBox="0 0 52 44"><use href="#box"/></svg>안준호<span class="enname" lang="en">Junho An</span></a>
+    <div class="tools">
+    <nav aria-label="메뉴" data-en-aria="Menu">
+      <a href="#guide" data-en="Guide">이용 안내</a>
+      <a href="#scope" data-en="About">소개</a>
+      <a href="#s1" data-en="Education">학력</a>
+      <a href="#s2" data-en="Research">연구</a>
+      <a href="#s3" data-en="Experience &amp;amp; Honors">경력·표창</a>
+      <a href="#access" data-en="Contact">연락</a>
+    </nav>
+    <button type="button" class="lang" id="lang" lang="en" aria-label="View in English">EN</button>
+    </div>
+  </div>
+</header>
+
+<section class="cover framed" id="top">
+  <ul class="slides" id="slides" aria-hidden="true"></ul>
+  <div class="wrap">
+    <div>
+      <p class="ref">KR-YU-LIS / AJH · Fonds</p>
+      <h1 data-en="Junho An<span class=&quot;enname&quot; lang=&quot;ko&quot;>안준호</span>">안준호<span class="enname" lang="en">Junho An</span></h1>
+      <p class="sub" data-en="Master's student, Library and Information Science, Yonsei University · i-lab · Researcher, Research Institute For Academic Library Development">연세대학교 문헌정보학과 석사과정 · i-lab · 대학도서관발전연구소 연구원</p>
+    </div>
+    <div class="ctrl">
+      <div class="bars" id="bars" data-en-aria="Choose a cover photo" role="tablist" aria-label="표지 사진 선택"></div>
+      <div class="btns">
+        <span class="cap" id="cap">AJH / 0-001</span>
+        <button type="button" id="prevS" data-en-aria="Previous photo" aria-label="이전 사진">←</button>
+        <button type="button" id="playS" aria-label="자동 넘김 멈춤">❚❚</button>
+        <button type="button" id="nextS" data-en-aria="Next photo" aria-label="다음 사진">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="guide" id="guide">
+  <div class="wrap">
+    <svg class="box" viewBox="0 0 52 44" aria-hidden="true"><use href="#box"/></svg>
+    <h2 data-en="A Guide to This Record">기록물철 이용 안내<span class="en">A Guide to This Record</span></h2>
+    <p class="welcome" data-en="Welcome, and thank you for stopping by. This site arranges one person, Junho An, the way an archive arranges a body of records. Use the guide below to go straight to what you are looking for.">찾아주셔서 반갑습니다. 이 사이트는 안준호라는 한 사람을 기록물철처럼 정리해 둔 곳입니다. 필요한 기록을 아래 안내에서 바로 찾아가실 수 있습니다.</p>
+    <ul class="howto">
+      <li><a href="#scope"><span class="code">F</span><span data-en="<b>About</b><br><span class=&quot;d&quot;>Who I am and what I wonder about</span>"><b>소개</b></span><i>→</i></a></li>
+      <li><a href="#s1"><span class="code">S1</span><span data-en="<b>Education</b><br><span class=&quot;d&quot;>Academic background</span>"><b>학력</b></span><i>→</i></a></li>
+      <li><a href="#s2"><span class="code">S2</span><span data-en="<b>Research</b><br><span class=&quot;d&quot;>Research interests and open questions</span>"><b>연구</b></span><i>→</i></a></li>
+      <li><a href="#s3"><span class="code">S3</span><span data-en="<b>Experience &amp;amp; Honors</b><br><span class=&quot;d&quot;>Roles I have held and honors received</span>"><b>경력·표창</b></span><i>→</i></a></li>
+      <li><a href="#access"><span class="code">A</span><span data-en="<b>Contact</b><br><span class=&quot;d&quot;>Reference inquiries and how to reach me</span>"><b>연락</b></span><i>→</i></a></li>
+    </ul>
+    <p class="motto" data-en="I study records, and I keep a record of myself.">기록을 연구하고, 나를 기록합니다.</p>
+    <div class="stamp" data-en="Retention<strong>Permanent</strong>" data-en-aria="Retention period: permanent" role="img" aria-label="보존기간 영구">보존기간<strong>영구</strong></div>
+  </div>
+</section>
+
+<section class="ident">
+  <div class="wrap">
+    <div class="sheet">
+      <figure class="portrait">
+        <div class="frame">
+          <span aria-hidden="true">AJH</span>
+          <img src="photo/profile.png" data-en-alt="Portrait of Junho An" alt="안준호 인물 사진" onerror="this.remove()">
+        </div>
+        <figcaption><span class="code">AJH / 0-001</span><span class="mute" data-en="Portrait">인물 사진</span></figcaption>
+      </figure>
+      <div>
+        <p class="lbl" data-en="Identity Area">신원 영역 <span class="en">Identity</span></p>
+        <dl class="isad">
+          <dt data-en="Creator">생산자</dt><dd data-en="Junho An <span class=&quot;en&quot; lang=&quot;ko&quot;>안준호</span>">안준호 <span class="en">Junho An</span></dd>
+          <dt data-en="Affiliation">소속</dt><dd data-en="Master's student, Department of Library and Information Science, Yonsei University">연세대학교 문헌정보학과 석사과정</dd>
+          <dt data-en="Lab">연구실</dt><dd>i-lab</dd>
+          <dt data-en="Institute">연구소</dt><dd data-en="Researcher, Research Institute For Academic Library Development">대학도서관발전연구소 연구원</dd>
+          <dt data-en="Interests">관심 분야</dt><dd data-en="Historical databases · Information user studies · Records management">역사 데이터베이스 · 정보 이용자 연구 · 기록관리</dd>
+          <dt data-en="Access status">공개구분</dt><dd data-en="Open">공개</dd>
+        </dl>
+      </div>
+      <div class="treebox">
+        <p class="lbl" data-en="Arrangement">구조 <span class="en">Arrangement</span></p>
+        <ul class="tree" id="tree"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap body">
+  <aside class="rail" data-en-aria="Arrangement tree" aria-label="목록 트리"><ul class="tree" id="rail"></ul></aside>
+
+  <main>
+    <section class="sec" id="scope">
+      <div class="shead"><h2 data-en="About<span class=&quot;en&quot;>Scope and Content</span>">소개<span class="en">Scope and Content</span></h2><span class="code">AJH · 3.3.1</span></div>
+      <div class="fields" data-en="<div><b>Level</b>Fonds</div><div><b>Extent</b>3 series</div><div><b>Arrangement</b>By type</div><div><b>Language</b>Korean</div>"><div><b>기술계층</b>퐁</div><div><b>수량</b>3개 시리즈</div><div><b>정리 방식</b>성격별</div><div><b>언어</b>한국어</div></div>
+      <div class="scope">
+        <div>
+          <p class="lead" data-en="I set out to teach history, then grew more curious about the records that hold it: <em>how they are kept, and how people find and use them</em>.">역사를 가르치려다, 역사가 담긴 기록을 <em>어떻게 남기고 어떻게 꺼내 쓰는지</em>가 더 궁금해진 사람입니다.</p>
+          <p data-en="As an undergraduate I studied history education and records management together, and while working at a history research institution I searched Korean history databases more times than I can count. I came to graduate school carrying one question from that time.">학부에서 역사교육과 기록관리학을 함께 공부했고, 역사 연구기관에서 일하며 한국사 데이터베이스를 셀 수 없이 검색했습니다. 그때 생긴 질문 하나를 들고 대학원에 왔습니다.</p>
+          <p class="lead" data-en="<em>How can more people use historical databases, and use them more easily?</em>"><em>어떻게 하면 역사 DB를 사람들이 더 많이, 더 편하게 이용할 수 있을까?</em></p>
+        </div>
+        <div>
+          <p class="lbl" data-en="Subjects">주제어 <span class="en">Subjects</span></p>
+          <ul class="keys" data-en="
+            <li>Historical databases<span>Topic</span></li>
+            <li>Information user studies<span>Topic</span></li>
+            <li>Interface design<span>Method</span></li>
+            <li>Digital archives<span>Method</span></li>
+            <li>Records management policy<span>Policy</span></li>
+            <li>Public Records Management Act<span>Law</span></li>
+          ">
+            <li>역사 데이터베이스<span>주제</span></li>
+            <li>정보 이용자 연구<span>주제</span></li>
+            <li>인터페이스 설계<span>방법</span></li>
+            <li>디지털 아카이브<span>방법</span></li>
+            <li>기록관리 정책<span>정책</span></li>
+            <li>기록물관리법<span>제도</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="s1">
+      <div class="shead"><h2 data-en="Education">학력<span class="en">Education</span></h2><span class="code">AJH / S1</span><p data-en="A record of learning.">배움의 기록.</p></div>
+      <div class="fields" data-en="<div><b>Level</b>Series</div><div><b>Extent</b>2 items</div><div><b>Dates</b>Undergraduate – present</div><div><b>Status</b>Accruing</div>"><div><b>기술계층</b>시리즈</div><div><b>수량</b>2건</div><div><b>일자</b>학부 – 현재</div><div><b>상태</b>생산 중</div></div>
+      <ul class="rows">
+        <li><span class="code">S1-002</span><div data-en="<h3>Master's Program, Department of Library and Information Science, Yonsei University</h3><p>Member of i-lab, studying information user studies, user interfaces, digital archives, and records management.</p>"><h3>연세대학교 대학원 문헌정보학과 석사과정</h3><p>i-lab 소속. 정보이용자연구, 이용자 인터페이스, 디지털 아카이브, 기록관리를 중심으로 공부하고 있습니다.</p></div><span class="when" data-en="In progress">재학 중</span></li>
+        <li><span class="code">S1-001</span><div data-en="<h3>Bachelor's Degree in History Education and Records Management (Double Major), Hannam University</h3><p>Graduated first in the department · Merit scholarships for seven semesters · Commendation for excellence in student teaching</p>"><h3>한남대학교 역사교육 · 기록관리학 다전공 학사</h3><p>학과 수석 졸업 · 7개 학기 성적 장학금 · 교생실습 우수 표창</p></div><span class="when" data-en="Graduated">졸업</span></li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s2">
+      <div class="shead"><h2 data-en="Research">연구<span class="en">Research</span></h2><span class="code">AJH / S2</span><p data-en="The questions I am holding on to.">지금 붙들고 있는 질문들.</p></div>
+      <div class="fields" data-en="<div><b>Level</b>Series</div><div><b>Extent</b>3 items</div><div><b>Dates</b>Present</div><div><b>Status</b>Accruing</div>"><div><b>기술계층</b>시리즈</div><div><b>수량</b>3건</div><div><b>일자</b>현재</div><div><b>상태</b>생산 중</div></div>
+      <ul class="rows">
+        <li><span class="code">S2-001</span><div data-en="<h3>Online history information services: how can people use them more easily?</h3><p>I look at how users could find their way through online history information services, such as the Korean Studies Data Platform and the Korean History Database, more easily and comfortably, and compare them with services abroad to suggest how they could become friendlier to users.</p><div class=&quot;subj&quot;><span>User studies</span><span>Interface evaluation</span><span>Comparative research</span></div>"><h3>온라인 역사정보서비스, 이용자가 어떻게 더 편하게 이용할 수 있을까?</h3><p>한국학자료통합플랫폼, 한국사데이터베이스 같은 온라인 역사정보서비스를 이용자가 어떻게 더 쉽고 편하게 쓸 수 있을지 살피고, 해외 서비스와 비교해 더 친절한 방향을 찾습니다.</p><div class="subj"><span>이용자 연구</span><span>인터페이스 평가</span><span>비교 연구</span></div></div><span class="when" data-en="Main focus">주요 관심</span></li>
+        <li><span class="code">S2-002</span><div data-en="<h3>Between the people who build history databases and the people who use them</h3><p>There are many historians, but few researchers who know how to build a database. I want to bridge that gap with the methods of archival science and information science.</p><div class=&quot;subj&quot;><span>Digital archives</span><span>Metadata</span><span>Records management</span></div>"><h3>역사 DB를 만드는 사람과 쓰는 사람 사이</h3><p>역사학 연구자는 많지만 DB 구축을 아는 연구자는 드뭅니다. 기록학과 정보학의 방법으로 그 사이를 잇는 일에 관심이 있습니다.</p><div class="subj"><span>디지털 아카이브</span><span>메타데이터</span><span>기록관리</span></div></div><span class="when" data-en="Interest">관심 주제</span></li>
+        <li><span class="code">S2-003</span><div data-en="<h3>From record to reader: the rules that shape the path</h3><p>Law and public institutions have interested me since my undergraduate years, when I went looking for courses in tax law, intellectual property law and public policy. Korea's online history databases were themselves built on information and public records legislation, and that led me to the Public Records Management Act. I follow how it, and the wider rules on creating, keeping and opening records, decide what users can finally reach.</p><div class=&quot;subj&quot;><span>Public Records Management Act</span><span>Records policy</span><span>Access to information</span></div>"><h3>기록이 이용자에게 닿기까지, 그 길을 정하는 제도</h3><p>학부 시절 세법과 지적재산권법, 정책학을 찾아 들을 만큼 법과 제도에 관심이 많았습니다. 온라인 역사 DB 역시 정보화 관련 법과 공공기록물법을 토대로 만들어졌다는 것을 알게 되면서 「공공기록물 관리에 관한 법률」에 눈길이 갔습니다. 기록의 생산·보존·공개를 정하는 제도 전반이 이용자가 실제로 닿을 수 있는 기록을 어떻게 결정하는지 관심 있게 지켜보고 있습니다.</p><div class="subj"><span>기록물관리법</span><span>기록관리 정책</span><span>정보공개</span></div></div><span class="when" data-en="Interest">관심 주제</span></li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s3">
+      <div class="shead"><h2 data-en="Experience &amp;amp; Honors">경력·표창<span class="en">Experience &amp; Honors</span></h2><span class="code">AJH / S3</span><p data-en="Records left by work and service.">일하고 참여하며 남긴 기록.</p></div>
+      <div class="fields" data-en="<div><b>Level</b>Series</div><div><b>Extent</b>8 items</div><div><b>Dates</b>2020 – present</div><div><b>Status</b>Accruing</div>"><div><b>기술계층</b>시리즈</div><div><b>수량</b>8건</div><div><b>일자</b>2020 – 현재</div><div><b>상태</b>생산 중</div></div>
+      <p class="lbl sub" data-en="Positions">경력 <span class="en">Positions</span></p>
+      <ul class="rows">
+        <li><span class="code">S3-005</span><div data-en="<h3>Researcher, Research Institute For Academic Library Development</h3>"><h3>대학도서관발전연구소 연구원</h3></div><span class="when" data-en="Current">現</span></li>
+        <li><span class="code">S3-004</span><div data-en="<h3>Council Member, The Peaceful Unification Advisory Council (under the President)</h3>"><h3>대통령 직속 민주평화통일자문회의 자문위원</h3></div><span class="when" data-en="Current">現</span></li>
+        <li><span class="code">S3-003</span><div data-en="<h3>Citizen Participation Member, National Education Commission (under the President)</h3>"><h3>대통령 직속 국가교육위원회 국민참여위원</h3></div><span class="when" data-en="Current">現</span></li>
+        <li><span class="code">S3-002</span><div data-en="<h3>Research Policy Office, Northeast Asian History Foundation</h3>"><h3>동북아역사재단 연구정책실</h3></div><span class="when" data-en="Former">前</span></li>
+        <li><span class="code">S3-001</span><div data-en="<h3>AR Specialist, Korea Labor and Employment Service (KLES)</h3>"><h3>노사발전재단 AR 전문위원</h3></div><span class="when" data-en="Former">前</span></li>
+      </ul>
+      <p class="lbl sub" data-en="Honors">표창 <span class="en">Honors</span></p>
+      <ul class="rows">
+        <li><span class="code">S3-H03</span><div data-en="<h3>Commendation for Outstanding Citizen Participation Member</h3><p class=&quot;mute&quot;>Chairperson, National Education Commission</p>"><h3>우수 국민참여위원 표창</h3><p class="mute">국가교육위원회 위원장</p></div><span class="when">2026</span></li>
+        <li><span class="code">S3-H02</span><div data-en="<h3>Outstanding Intern Award</h3><p class=&quot;mute&quot;>President, Northeast Asian History Foundation</p>"><h3>동북아역사재단 우수 인턴</h3><p class="mute">동북아역사재단 이사장</p></div><span class="when">2024</span></li>
+        <li><span class="code">S3-H01</span><div data-en="<h3>Commendation for Meritorious Service in Youth Activities</h3><p class=&quot;mute&quot;>Mayor of Daejeon Metropolitan City</p>"><h3>대전광역시 청년 활동 유공 표창</h3><p class="mute">대전광역시장</p></div><span class="when">2020</span></li>
+      </ul>
+    </section>
+
+    <section class="sec" id="access">
+      <div class="shead"><h2 data-en="Contact<span class=&quot;en&quot;>Access</span>">연락<span class="en">Access</span></h2><span class="code">AJH · 3.4</span><p data-en="Anyone may consult this record.">이 기록물철은 누구나 열람할 수 있습니다.</p></div>
+      <div class="scope" style="margin-top:0">
+        <dl class="isad">
+          <dt data-en="Conditions of access">접근 조건</dt><dd data-en="None">제한 없음</dd>
+          <dt data-en="Lab">연구실</dt><dd data-en="i-lab, Department of Library and Information Science, Yonsei University">연세대학교 문헌정보학과 i-lab</dd>
+          <dt data-en="Institute">연구소</dt><dd data-en="Research Institute For Academic Library Development">대학도서관발전연구소</dd>
+          <dt data-en="Email">이메일</dt><dd class="mail"><a href="mailto:joon0521@yonsei.ac.kr">joon0521@yonsei.ac.kr</a><button type="button" id="copy" class="copy">복사</button></dd>
+        </dl>
+        <p data-en="I'm always happy to talk about historical databases, records management, or user research.">역사 DB, 기록관리, 이용자 연구에 관한 이야기라면 언제든 환영합니다.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <svg class="box" viewBox="0 0 52 44" aria-hidden="true"><use href="#box"/></svg>
+  <p data-en="Records of Junho An · <span class=&quot;code&quot;>KR-YU-LIS / AJH</span>">안준호 기록물철 · <span class="code">KR-YU-LIS / AJH</span></p>
+  <p><a href="mailto:joon0521@yonsei.ac.kr">joon0521@yonsei.ac.kr</a></p>
+  <p class="mute">© Junho An 2026</p>
+  <p class="mute" data-en="Described according to ISAD(G), the international standard for archival description · Last updated December 2026">국제 기록 기술 표준 ISAD(G)의 항목에 맞춰 정리 · 최종 수정 2026년 12월</p>
+</footer>
+
+<script>
+{
+  // language: Korean is written in the page; English sits beside it in data-en attributes
+  const T = {
+    ko:{name:"안준호", title:"안준호 기록물철", photo:i=>`사진 ${i}`, slot:i=>`사진 ${i} 자리`, pause:"자동 넘김 멈춤", play:"자동 넘김 시작",
+        copy:"복사", copied:"복사됨", copyFail:"직접 복사해 주세요", toggle:"EN", toggleLang:"en", toggleLabel:"View in English"},
+    en:{name:"Junho An", title:"Records of Junho An", photo:i=>`Photo ${i}`, slot:i=>`Photo ${i} placeholder`, pause:"Pause slideshow", play:"Play slideshow",
+        copy:"Copy", copied:"Copied", copyFail:"Please copy it manually", toggle:"한국어", toggleLang:"ko", toggleLabel:"한국어로 보기"}
+  };
+  const series = [
+    {id:"scope", code:"F", ko:"소개", en:"About", n:0},
+    {id:"s1", code:"S1", ko:"학력", en:"Education", n:2},
+    {id:"s2", code:"S2", ko:"연구", en:"Research", n:3},
+    {id:"s3", code:"S3", ko:"경력·표창", en:"Experience & Honors", n:8},
+    {id:"access", code:"A", ko:"연락", en:"Contact", n:0}
+  ];
+  let lang = "ko", activeId = null;
+  const count = n => !n ? "" : lang==="en" ? `${n} items` : `${n}건`;
+  const renderTree = () => {
+    const html = `<li><a href="#top"><span>${T[lang].name}</span><span class="code">AJH</span></a><ul>${
+      series.map(s=>`<li><a href="#${s.id}" data-id="${s.id}"${s.id===activeId?' class="on"':''}><span><span class="code">${s.code}</span> ${s[lang].replace("&","&amp;")}</span><small>${count(s.n)}</small></a></li>`).join("")
+    }</ul></li>`;
+    document.getElementById("tree").innerHTML = html;
+    document.getElementById("rail").innerHTML = html;
+  };
+  const swaps = [...document.querySelectorAll("[data-en],[data-en-aria],[data-en-alt]")].map(el=>({el, html:el.innerHTML, aria:el.getAttribute("aria-label"), alt:el.getAttribute("alt")}));
+
+  // cover slideshow: photo/hero-1.jpg … hero-4.jpg; pos = which part of the photo stays in frame
+  const DUR = 6500;
+  const shots = [
+    {file:"photo/hero-1.jpg", pos:"center 30%", scene:"linear-gradient(180deg,#d9a774 0%,#a8603a 42%,#4a2c1c 70%,#24170f 100%)"},
+    {file:"photo/hero-2.jpg", pos:"68% 30%", scene:"radial-gradient(ellipse at 72% 28%,#f1d6a4 0,#a06a40 38%,#3a2418 75%,#1d130d 100%)"},
+    {file:"photo/hero-3.jpg", pos:"70% 45%", scene:"repeating-linear-gradient(90deg,rgba(0,0,0,.22) 0 2px,transparent 2px 72px),linear-gradient(180deg,#6b4a33 0,#2a1b12 100%)"},
+    {file:"photo/hero-4.jpg", pos:"22% 70%", scene:"linear-gradient(135deg,#c7ab84 0,#7a5236 50%,#24170f 100%)"}
+  ];
+  const cover = document.getElementById("top");
+  const ul = document.getElementById("slides"), bars = document.getElementById("bars"), cap = document.getElementById("cap");
+  cover.style.setProperty("--dur", DUR+"ms");
+  ul.innerHTML = shots.map((x,i)=>`<li class="slide"><div class="pic" style="--scene:${x.scene}"><img src="${x.file}" alt="" style="object-position:${x.pos}" onerror="this.remove()"></div><span class="ph" data-i="${i+1}"></span></li>`).join("");
+  ul.querySelectorAll("img").forEach(img=>img.addEventListener("load",()=>{const ph=img.closest(".slide").querySelector(".ph"); if(ph) ph.remove();}));
+  bars.innerHTML = shots.map((x,i)=>`<button type="button" role="tab" data-i="${i+1}"><span></span></button>`).join("");
+  const slideEls = [...ul.children], barEls = [...bars.children];
+  let cur = 0, timer = null;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let playing = !reduce;
+  const show = i => {
+    cur = (i + shots.length) % shots.length;
+    slideEls.forEach((el,k)=>el.classList.toggle("on", k===cur));
+    barEls.forEach((el,k)=>{el.classList.remove("on"); el.setAttribute("aria-selected", k===cur);});
+    void bars.offsetWidth;
+    barEls[cur].classList.add("on");
+    cap.textContent = "AJH / 0-" + String(cur+1).padStart(3,"0");
+    schedule();
+  };
+  const schedule = () => { clearTimeout(timer); if (playing && !document.hidden) timer = setTimeout(()=>show(cur+1), DUR); };
+  const setPlay = on => {
+    playing = on; cover.classList.toggle("play", on);
+    const b = document.getElementById("playS");
+    b.textContent = on ? "❚❚" : "▶"; b.setAttribute("aria-label", on ? T[lang].pause : T[lang].play);
+    show(cur);
+  };
+  barEls.forEach((b,i)=>b.addEventListener("click",()=>show(i)));
+  document.getElementById("prevS").addEventListener("click",()=>show(cur-1));
+  document.getElementById("nextS").addEventListener("click",()=>show(cur+1));
+  document.getElementById("playS").addEventListener("click",()=>setPlay(!playing));
+  cover.addEventListener("keydown",e=>{ if(e.key==="ArrowRight") show(cur+1); if(e.key==="ArrowLeft") show(cur-1); });
+  document.addEventListener("visibilitychange", schedule);
+
+  const langBtn = document.getElementById("lang");
+  const setLang = l => {
+    lang = l === "en" ? "en" : "ko";
+    const en = lang === "en";
+    document.documentElement.lang = lang;
+    document.title = T[lang].title;
+    for (const x of swaps) {
+      const el = x.el;
+      if (el.hasAttribute("data-en")) el.innerHTML = en ? el.dataset.en : x.html;
+      if (el.dataset.enAria) el.setAttribute("aria-label", en ? el.dataset.enAria : x.aria);
+      if (el.dataset.enAlt) el.setAttribute("alt", en ? el.dataset.enAlt : x.alt);
+    }
+    renderTree();
+    ul.querySelectorAll(".ph").forEach(el=>el.textContent = T[lang].slot(el.dataset.i));
+    barEls.forEach(el=>el.setAttribute("aria-label", T[lang].photo(el.dataset.i)));
+    document.getElementById("copy").textContent = T[lang].copy;
+    langBtn.textContent = T[lang].toggle;
+    langBtn.lang = T[lang].toggleLang;
+    langBtn.setAttribute("aria-label", T[lang].toggleLabel);
+    const b = document.getElementById("playS");
+    b.setAttribute("aria-label", playing ? T[lang].pause : T[lang].play);
+  };
+  // English by default; ?lang=ko opens the Korean page
+  const asked = (()=>{ try { return new URLSearchParams(location.search).get("lang"); } catch { return null; } })();
+  setLang(asked === "ko" ? "ko" : "en");
+  langBtn.addEventListener("click", ()=>{
+    setLang(lang === "en" ? "ko" : "en");
+    try {
+      const u = new URL(location.href);
+      if (lang === "ko") u.searchParams.set("lang","ko"); else u.searchParams.delete("lang");
+      history.replaceState(null, "", u);
+    } catch {}
+  });
+  setPlay(playing);
+
+  const copyBtn = document.getElementById("copy");
+  copyBtn.addEventListener("click", async ()=>{
+    try { await navigator.clipboard.writeText("joon0521@yonsei.ac.kr"); copyBtn.textContent = T[lang].copied; }
+    catch { copyBtn.textContent = T[lang].copyFail; }
+    setTimeout(()=>copyBtn.textContent=T[lang].copy, 1800);
+  });
+
+  const spy = new IntersectionObserver(entries=>{
+    for(const e of entries){
+      if(!e.isIntersecting) continue;
+      activeId = e.target.id;
+      for(const a of document.querySelectorAll(".rail a[data-id]")) a.classList.toggle("on", a.dataset.id===activeId);
+    }
+  },{rootMargin:"-30% 0px -60% 0px"});
+  for(const s of series){const el=document.getElementById(s.id); if(el) spy.observe(el);}
+}
+</script>
+</body>
+</html>
